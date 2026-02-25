@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #f9fafb;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border-base: #e5e7eb;
+    --toolbar-bg: rgba(255, 255, 255, 0.9);
+  }
+
+  :root.dark {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-base: #334155;
+    --toolbar-bg: rgba(30, 41, 59, 0.8);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom UI Overrides for Theme Support */
+.theme-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-base);
+  color: var(--text-main);
+}
+
+.theme-toolbar {
+  background-color: var(--toolbar-bg);
+  border-color: var(--border-base);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+/* React Flow specifics for Dark Mode */
+.dark .react-flow__background {
+  background-color: #020617;
+}
+
+.dark .react-flow__edge-path {
+  stroke: #475569;
+}
+
+.dark .react-flow__controls button {
+  background-color: #1e293b;
+  fill: #f1f5f9;
+  border-bottom: 1px solid #334155;
+}
+
+.dark .react-flow__controls button:hover {
+  background-color: #334155;
+}
